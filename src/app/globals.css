@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-:root,
-[data-theme="light"] {
+:root {
   color-scheme: light;
 
   /* Core Brand Palette */
@@ -77,15 +76,9 @@
   --gh-level-4: #e85b50;
   --gh-grid: #d9d7d0;
 
-  /* Photography & Panorama */
+  /* Photography */
   --grain-opacity: 0.016;
   --photo-filter: saturate(1.02) contrast(1.02);
-  --panorama-filter: saturate(0.28) contrast(1.06);
-  --panorama-wash: rgba(16, 26, 56, 0.16);
-  --panorama-fade-from: #f5f1e8;
-  --panorama-fade-mid: rgba(245, 241, 232, 0.72);
-  --footer-panorama-fade-from: #f5f1e8;
-  --footer-panorama-fade-mid: rgba(245, 241, 232, 0.72);
 
   /* Hero Tokens (Deep Navy) */
   --hero-bg: var(--navy);
@@ -94,7 +87,6 @@
   --hero-rust: var(--coral);
   --hero-sand: var(--slate-navy);
   --hero-sand-line: #5d709c;
-  --hero-sage-block: #1b284d;
   --hero-center-filter: saturate(1.04) contrast(1.03);
   --hero-support-filter: saturate(0.84) brightness(0.95) contrast(1.03);
   --hero-support-hover-filter: saturate(1.04) brightness(1) contrast(1.02);
@@ -107,114 +99,6 @@
   --project-card-border: var(--soft-grey);
   --project-card-border-hover: var(--coral);
   --project-img-filter: none;
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  /* Deeper Midnight Navy Palette */
-  --navy: #101a38;
-  --slate-navy: #26365c;
-  --warm-white: #f5f1e8;
-  --coral: #ee6f65;
-  --coral-hover: #f4877e;
-  --soft-grey: #d9d7d0;
-  --pure-white: #ffffff;
-
-  /* Semantic Dark Tokens */
-  --bg-ivory: #0a1022;
-  --bg-paper: #101a38;
-  --bg-surface: #121c3a;
-  --bg-navy-band: #070c1b;
-  --bg-navy-alt: #0f1833;
-
-  --ink-primary: var(--warm-white);
-  --ink-secondary: #cfd5e3;
-  --ink-muted: #9aa5be;
-  --ink-faint: #46547a;
-
-  /* Semantic Accent Tokens */
-  --accent-terracotta: var(--coral);
-  --accent-terracotta-dark: var(--coral-hover);
-  --accent-sage: #9bb0d9;
-  --accent-sage-soft: #5f75a3;
-  --accent-ochre: var(--warm-white);
-  --accent-ochre-soft: #7587ad;
-  --accent-blue: #9bb0d9;
-  --accent-blue-soft: #6f84b0;
-  --accent-blush: var(--coral);
-  --accent-blush-soft: #d9645b;
-
-  /* Borders & Dividers */
-  --rule-hairline: var(--slate-navy);
-  --rule-strong: #3e5282;
-
-  /* Alternating Dark Bands */
-  --band-warm: #0a1022;
-  --band-white: #0e1630;
-  --band-navy: #070c1b;
-
-  /* Unified Dark Tag Surfaces */
-  --tag-coral-bg: #3b1e24;
-  --tag-coral-fg: #f9b8b2;
-  --tag-navy-bg: #1c2a50;
-  --tag-navy-fg: #e6ebf5;
-  --tag-slate-bg: #182342;
-  --tag-slate-fg: #cfd6e6;
-
-  /* Decorative & GSAP Endpoints */
-  --stroke-loop: var(--coral);
-  --stroke-scribble: var(--coral);
-  --seal-bg: var(--coral);
-  --heading-start: #536796;
-  --heading-accent-start: #914a47;
-
-  /* Header & Colophon */
-  --header-bg: #070c1b;
-  --header-bg-scrolled: #060a17;
-  --header-shadow-scrolled: 0 10px 32px rgba(2, 5, 12, 0.48);
-  --colophon-bg: #050814;
-  --colophon-text: var(--warm-white);
-  --colophon-muted: #9aa5be;
-
-  /* GitHub Activity smooth dark-mode Coral scale */
-  --gh-level-0: #162040;
-  --gh-level-1: #4a2b36;
-  --gh-level-2: #7e3e43;
-  --gh-level-3: #b85651;
-  --gh-level-4: #ee6f65;
-  --gh-grid: #26365c;
-
-  /* Photography & Panorama */
-  --grain-opacity: 0.02;
-  --photo-filter: brightness(0.94) saturate(0.98) contrast(1.03);
-  --panorama-filter: brightness(0.55) saturate(0.25) contrast(1.06);
-  --panorama-wash: rgba(10, 16, 34, 0.5);
-  --panorama-fade-from: #0a1022;
-  --panorama-fade-mid: rgba(10, 16, 34, 0.8);
-  --footer-panorama-fade-from: #0a1022;
-  --footer-panorama-fade-mid: rgba(10, 16, 34, 0.8);
-
-  /* Hero Tokens (Deeper Midnight Navy) */
-  --hero-bg: #070c1b;
-  --hero-ink: var(--warm-white);
-  --hero-ink-soft: #cfd5e3;
-  --hero-rust: var(--coral);
-  --hero-sand: #192547;
-  --hero-sand-line: #4d628f;
-  --hero-sage-block: #121d3d;
-  --hero-center-filter: brightness(0.95) saturate(1.02) contrast(1.03);
-  --hero-support-filter: saturate(0.8) brightness(0.91) contrast(1.03);
-  --hero-support-hover-filter: saturate(1.02) brightness(0.98) contrast(1.02);
-  --hero-btn-bg: var(--warm-white);
-  --hero-btn-text: var(--navy);
-  --hero-btn-hover: var(--coral);
-
-  /* Project Card Tokens */
-  --project-card-bg: #121c3a;
-  --project-card-border: var(--slate-navy);
-  --project-card-border-hover: var(--coral);
-  --project-img-filter: brightness(0.93) contrast(1.03);
 }
 
 /* Consistent Navy surface scope (Header, Hero, About band, Certifications band) */
@@ -310,31 +194,6 @@ picture {
   user-select: none;
 }
 
-/* Smooth theme crossfade scoped ONLY during active theme toggle */
-html.theme-transition,
-html.theme-transition body,
-html.theme-transition header,
-html.theme-transition footer,
-html.theme-transition main,
-html.theme-transition section,
-html.theme-transition article,
-html.theme-transition div,
-html.theme-transition a,
-html.theme-transition p,
-html.theme-transition span,
-html.theme-transition h1,
-html.theme-transition h2,
-html.theme-transition h3,
-html.theme-transition button,
-html.theme-transition input,
-html.theme-transition textarea,
-html.theme-transition svg,
-html.theme-transition path {
-  transition-property: background-color, border-color, color, fill, stroke, opacity, filter !important;
-  transition-duration: 320ms !important;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-
 /* Subtle paper grain overlay */
 body::before {
   content: "";
@@ -356,28 +215,6 @@ body::before {
 /* Natural photography treatments */
 .editorial-photo {
   filter: var(--photo-filter);
-}
-
-.editorial-panorama {
-  filter: var(--panorama-filter);
-}
-
-.editorial-panorama-wash {
-  background-color: var(--panorama-wash);
-}
-
-.editorial-panorama-fade {
-  background: linear-gradient(to bottom,
-      var(--panorama-fade-from) 0%,
-      var(--panorama-fade-mid) 45%,
-      transparent 100%);
-}
-
-.footer-panorama-fade {
-  background: linear-gradient(to bottom,
-      var(--footer-panorama-fade-from) 0%,
-      var(--footer-panorama-fade-mid) 45%,
-      transparent 100%);
 }
 
 /* Seamless modern editorial header (no full-width divider line) */
@@ -459,17 +296,6 @@ body::before {
 .toolbox-pill:hover {
   border-color: var(--rule-strong);
   transform: translateY(-1px);
-}
-
-[data-theme="dark"] .toolbox-pill {
-  background-color: #131e3d;
-  color: var(--warm-white);
-  border-color: var(--slate-navy);
-}
-
-[data-theme="dark"] .toolbox-pill:hover {
-  background-color: #1a2850;
-  border-color: #465b8c;
 }
 
 /* Signature Deep Navy Hero */
@@ -584,23 +410,17 @@ body::before {
   box-shadow: 0 22px 48px rgba(4, 8, 20, 0.5);
 }
 
-/* Unified project cards — neutral border, calm lift, zero red border highlight */
+/* Unified project cards — neutral border, zero lift, zero red border highlight */
 .project-frame-card {
   background-color: var(--project-card-bg);
   border: 1px solid var(--project-card-border);
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.32s ease;
 }
 
 .project-frame-card:hover {
-  transform: translateY(-3.5px);
   border-color: var(--project-card-border);
   box-shadow: 0 12px 28px rgba(16, 26, 56, 0.07);
-}
-
-[data-theme="dark"] .project-frame-card:hover {
-  box-shadow: 0 14px 32px rgba(2, 6, 18, 0.36);
 }
 
 .project-card-title {
@@ -675,7 +495,6 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .project-frame-card:hover,
   .group:hover .thumb-art,
   .group:hover .thumb-art-lift,
   .group:hover .thumb-art-shift,
@@ -738,6 +557,255 @@ body::before {
 @media (max-width: 767px) {
   .about-tear-clip {
     clip-path: polygon(0% 3%, 100% 0%, 100% 100%, 0% 98%);
+  }
+}
+
+/* GPU-composited entrance animations on initial document load (before any client route transition).
+ * Keeps SSR first paint responsive without waiting for JS hydration or hiding elements at opacity: 0.
+ * Disabled once html[data-navigated="true"] so GSAP drives subsequent client-side route entrances cleanly. */
+@keyframes portfolio-nav-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portfolio-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portfolio-word-lift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 126%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portfolio-contact-word-lift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portfolio-para-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portfolio-image-up {
+  from {
+    opacity: 0.92;
+    clip-path: inset(100% 0% 0% 0%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes portfolio-image-left {
+  from {
+    opacity: 0.92;
+    clip-path: inset(0% 100% 0% 0%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes portfolio-image-right {
+  from {
+    opacity: 0.92;
+    clip-path: inset(0% 0% 0% 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes portfolio-image-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes portfolio-fan-center {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -44px, 0) rotate(-4deg) scale(1.1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes portfolio-fan-inner-left {
+  from {
+    opacity: 0;
+    transform: translate3d(72px, -12px, 0) rotate(3.5deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes portfolio-fan-inner-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-72px, -12px, 0) rotate(-3.5deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes portfolio-fan-outer-left {
+  from {
+    opacity: 0;
+    transform: translate3d(130px, -10px, 0) rotate(5deg) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes portfolio-fan-outer-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-130px, -10px, 0) rotate(-5deg) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-navigated="true"]) [data-ssr-nav] {
+    animation: portfolio-nav-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html:not([data-navigated="true"]) [data-hero-fade] {
+    animation: portfolio-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  }
+
+  html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="2"] {
+    animation: portfolio-fan-center 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+  }
+
+  html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="1"] {
+    animation: portfolio-fan-inner-left 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  }
+
+  html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="3"] {
+    animation: portfolio-fan-inner-right 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  }
+
+  html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="0"] {
+    animation: portfolio-fan-outer-left 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
+
+  html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="4"] {
+    animation: portfolio-fan-outer-right 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
+
+  html:not([data-navigated="true"]) [data-immediate-heading="true"] [data-word-mask] {
+    clip-path: inset(-32% -100% -24% -100%);
+  }
+
+  html:not([data-navigated="true"]) [data-immediate-heading="true"] [data-word-inner] {
+    will-change: transform, opacity;
+    animation: portfolio-word-lift 0.78s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(var(--heading-delay, 0s) + var(--word-i, 0) * 0.055s) both;
+  }
+
+  html:not([data-navigated="true"]) [data-contact-hero="true"] [data-immediate-heading="true"] [data-word-mask] {
+    clip-path: inset(-28% -100% -20% -100%);
+  }
+
+  html:not([data-navigated="true"]) [data-contact-hero="true"] [data-immediate-heading="true"] [data-word-inner] {
+    animation: portfolio-contact-word-lift 0.58s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(var(--heading-delay, 0s) + var(--word-i, 0) * 0.018s) both;
+  }
+
+  html:not([data-navigated="true"]) [data-contact-hero="true"] [data-immediate-para="true"] {
+    animation: portfolio-para-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  html:not([data-navigated="true"]) [data-immediate-para="true"] {
+    animation: portfolio-para-rise 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  html:not([data-navigated="true"]) [data-immediate-image="up"] {
+    animation: portfolio-image-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  html:not([data-navigated="true"]) [data-immediate-image="left"] {
+    animation: portfolio-image-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  html:not([data-navigated="true"]) [data-immediate-image="right"] {
+    animation: portfolio-image-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  html:not([data-navigated="true"]) [data-immediate-image="fade"] {
+    animation: portfolio-image-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  html:not([data-navigated="true"]) [data-reveal-immediate="true"] {
+    animation: portfolio-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  }
+
+  /* Selected Work cards start in their initial hidden state until ScrollTrigger reveals them */
+  [data-ssr-section="home-projects"] [data-stagger-item] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 760px) {
+  html:not([data-navigated="true"]) [data-ssr-section="home-projects"] [data-ssr-header] {
+    animation: portfolio-fade-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 720px) {
+  html:not([data-navigated="true"]) [data-ssr-band] {
+    animation: portfolio-fade-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
   }
 }
 

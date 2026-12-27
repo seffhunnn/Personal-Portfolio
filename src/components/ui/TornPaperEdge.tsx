@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { EDITORIAL_EASE, getGsap, prefersReducedMotion } from "@/lib/gsap";
+import {
+  EDITORIAL_EASE,
+  getGsap,
+  isClientNavigated,
+  prefersReducedMotion,
+  shouldSkipInitialScrollSetup,
+  useIsomorphicLayoutEffect,
+} from "@/lib/gsap";
 
 const TEAR_VARIANTS = [
   {
@@ -41,6 +48,38 @@ interface TornPaperEdgeProps {
  * Handcrafted full-width torn-paper SVG transition bound to live CSS tokens
  * so it seamlessly adapts to both Light and Dark modes at 60 FPS.
  */
+function setupTearEdge(el: HTMLElement, immediate: boolean) {
+  const { gsap } = getGsap();
+  const ctx = gsap.context(() => {
+    const accentLayers = el.querySelectorAll<SVGPathElement>(
+      "[data-tear-accent]"
+    );
+    if (!accentLayers.length) return;
+
+    const anim: gsap.TweenVars = {
+      y: 0,
+      duration: 0.85,
+      stagger: 0.05,
+      ease: EDITORIAL_EASE,
+      clearProps: "transform",
+    };
+
+    if (immediate) {
+      anim.delay = 0.16;
+    } else {
+      anim.scrollTrigger = {
+        trigger: el,
+        start: "top 98%",
+        once: true,
+      };
+    }
+
+    gsap.fromTo(accentLayers, { y: 4 }, anim);
+  }, el);
+
+  return () => ctx.revert();
+}
+
 export function TornPaperEdge({
   fill = "var(--bg-ivory)",
   lipColor = "var(--rule-hairline)",
@@ -51,39 +90,21 @@ export function TornPaperEdge({
   const ref = useRef<HTMLDivElement>(null);
   const paths = TEAR_VARIANTS[variant];
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
+    if (!isClientNavigated()) return;
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
 
-    const { gsap } = getGsap();
-    const ctx = gsap.context(() => {
-      const accentLayers = el.querySelectorAll<SVGPathElement>(
-        "[data-tear-accent]"
-      );
-      if (!accentLayers.length) return;
+    return setupTearEdge(el, immediate);
+  }, [immediate]);
 
-      const anim: gsap.TweenVars = {
-        y: 0,
-        duration: 0.85,
-        stagger: 0.05,
-        ease: EDITORIAL_EASE,
-        clearProps: "transform",
-      };
+  useEffect(() => {
+    if (immediate || isClientNavigated()) return;
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    if (shouldSkipInitialScrollSetup(el)) return;
 
-      if (immediate) {
-        anim.delay = 0.16;
-      } else {
-        anim.scrollTrigger = {
-          trigger: el,
-          start: "top 98%",
-          once: true,
-        };
-      }
-
-      gsap.fromTo(accentLayers, { y: 4 }, anim);
-    }, el);
-
-    return () => ctx.revert();
+    return setupTearEdge(el, false);
   }, [immediate]);
 
   return (

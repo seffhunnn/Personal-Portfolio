@@ -9,27 +9,33 @@ import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { ParagraphReveal } from "@/components/motion/ParagraphReveal";
 import { BlurTextCycle } from "@/components/motion/BlurTextCycle";
 import { TornPaperEdge } from "@/components/ui/TornPaperEdge";
-import { EDITORIAL_EASE, getGsap, prefersReducedMotion } from "@/lib/gsap";
+import {
+  EDITORIAL_EASE,
+  getGsap,
+  isClientNavigated,
+  prefersReducedMotion,
+  useIsomorphicLayoutEffect,
+} from "@/lib/gsap";
 
-const HERO_EYEBROW_PHRASES = ["SOFTWARE DEVELOPER", "OPEN SOURCE"];
+const HERO_EYEBROW_PHRASES = ["SOFTWARE DEVELOPER", "OPEN SOURCE ECOSYSTEM"];
 
 const CARD_LAYOUT = [
   {
     // Outer Left
-    left: "16%",
+    left: "13%",
     top: "52%",
     rotation: "-2.5deg",
     zClass: "z-10",
-    sizeClass: "w-[108px] sm:w-[148px] md:w-[168px] lg:w-[164px] xl:w-[186px]",
+    sizeClass: "w-[116px] sm:w-[160px] md:w-[182px] lg:w-[176px] xl:w-[200px]",
     from: { x: 150, y: -10, rotation: 5, scale: 0.84, opacity: 0 },
   },
   {
     // Inner Left
-    left: "33%",
+    left: "31.5%",
     top: "57%",
     rotation: "-3.5deg",
     zClass: "z-20",
-    sizeClass: "w-[114px] sm:w-[156px] md:w-[178px] lg:w-[172px] xl:w-[194px]",
+    sizeClass: "w-[123px] sm:w-[168px] md:w-[192px] lg:w-[185px] xl:w-[210px]",
     from: { x: 82, y: -14, rotation: 3.5, scale: 0.9, opacity: 0 },
   },
   {
@@ -38,25 +44,25 @@ const CARD_LAYOUT = [
     top: "44%",
     rotation: "2.5deg",
     zClass: "z-30",
-    sizeClass: "w-[128px] sm:w-[176px] md:w-[200px] lg:w-[192px] xl:w-[218px]",
+    sizeClass: "w-[138px] sm:w-[190px] md:w-[216px] lg:w-[208px] xl:w-[236px]",
     from: { x: 0, y: -56, rotation: -4, scale: 1.12, opacity: 0 },
   },
   {
     // Inner Right
-    left: "67%",
+    left: "68.5%",
     top: "53%",
     rotation: "2deg",
     zClass: "z-20",
-    sizeClass: "w-[114px] sm:w-[156px] md:w-[178px] lg:w-[172px] xl:w-[194px]",
+    sizeClass: "w-[123px] sm:w-[168px] md:w-[192px] lg:w-[185px] xl:w-[210px]",
     from: { x: -82, y: -14, rotation: -3.5, scale: 0.9, opacity: 0 },
   },
   {
     // Outer Right
-    left: "84%",
+    left: "87%",
     top: "58%",
     rotation: "-1.5deg",
     zClass: "z-10",
-    sizeClass: "w-[108px] sm:w-[148px] md:w-[168px] lg:w-[164px] xl:w-[186px]",
+    sizeClass: "w-[116px] sm:w-[160px] md:w-[182px] lg:w-[176px] xl:w-[200px]",
     from: { x: -150, y: -10, rotation: -5, scale: 0.84, opacity: 0 },
   },
 ] as const;
@@ -64,7 +70,8 @@ const CARD_LAYOUT = [
 export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
+    if (!isClientNavigated()) return;
     const el = sectionRef.current;
     if (!el || prefersReducedMotion()) return;
 
@@ -161,7 +168,17 @@ export function HomeHero() {
           "-=0.56"
         );
       }
+    }, el);
 
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const { gsap } = getGsap();
+    const ctx = gsap.context(() => {
       // Very gentle scroll-linked lift for the deck wrapper
       const fanWrapper = el.querySelector<HTMLElement>("[data-fan-wrapper]");
       if (fanWrapper) {
@@ -286,6 +303,7 @@ export function HomeHero() {
                     >
                       <div
                         data-fan-inner
+                        data-fan-slot={idx}
                         className={`fan-print relative aspect-[4/4.55] w-full overflow-hidden rounded-[10px] bg-paper will-change-transform ${isCenter ? "fan-print-center" : ""
                           }`}
                       >
@@ -295,7 +313,7 @@ export function HomeHero() {
                           fill
                           priority={idx >= 1 && idx <= 3}
                           draggable={false}
-                          sizes="(max-width: 640px) 120px, (max-width: 1024px) 170px, 200px"
+                          sizes="(max-width: 639px) 138px, (max-width: 767px) 190px, (max-width: 1023px) 216px, (max-width: 1279px) 208px, 236px"
                           style={{ objectPosition: photo.objectPosition }}
                           className={`object-cover ${isCenter ? "hero-photo-center" : "hero-photo-support"
                             }`}

@@ -8,12 +8,12 @@ import { ParagraphReveal } from "@/components/motion/ParagraphReveal";
 import { SectionRule } from "@/components/motion/RevealBlock";
 import { ExperienceTimelineFull } from "@/components/sections/ExperienceTimelineFull";
 import { TornPaperEdge } from "@/components/ui/TornPaperEdge";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description:
-    "Professional experience, internships, QA engineering, and open-source contributions by Mohd Saif Ansari.",
-};
+export const metadata: Metadata = createPageMetadata(
+  "Experience",
+  "Professional experience, internships, QA engineering, and open-source contributions by Mohd Saif Ansari."
+);
 
 export default function ExperiencePage() {
   return (

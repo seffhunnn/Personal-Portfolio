@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { RevealBlock } from "@/components/motion/RevealBlock";

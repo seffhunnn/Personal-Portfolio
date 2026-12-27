@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { certifications } from "@/data/certifications";
 import { TornPaperEdge } from "@/components/ui/TornPaperEdge";

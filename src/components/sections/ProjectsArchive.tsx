@@ -58,6 +58,7 @@ export function ProjectsArchive() {
             <article
               key={project.slug}
               id={project.slug}
+              data-ssr-band={index === 0 ? "true" : undefined}
               className="scroll-mt-24"
             >
               <div className="grid grid-cols-1 gap-7 md:gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16 lg:items-center">

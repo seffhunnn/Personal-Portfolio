@@ -12,6 +12,30 @@ interface FormState {
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
+const LIMITS = {
+  nameMax: 100,
+  emailMax: 254,
+  subjectMax: 150,
+  messageMin: 10,
+  messageMax: 2000,
+} as const;
+
+function sanitizeSingleLine(value: string, maxLength: number): string {
+  return value
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+function sanitizeMessage(value: string, maxLength: number): string {
+  return value
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/\r\n?/g, "\n")
+    .trim()
+    .slice(0, maxLength);
+}
+
 export function ContactForm() {
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -28,21 +52,47 @@ export function ContactForm() {
 
   const validate = () => {
     const next: Partial<FormState> = {};
-    if (!form.name.trim()) next.name = "Please enter your name.";
-    if (!form.email.trim()) {
+    const name = sanitizeSingleLine(form.name, LIMITS.nameMax + 1);
+    const email = sanitizeSingleLine(form.email, LIMITS.emailMax + 1);
+    const subject = sanitizeSingleLine(form.subject, LIMITS.subjectMax + 1);
+    const message = sanitizeMessage(form.message, LIMITS.messageMax + 1);
+
+    if (!name) {
+      next.name = "Please enter your name.";
+    } else if (name.length > LIMITS.nameMax) {
+      next.name = `Name must be ${LIMITS.nameMax} characters or fewer.`;
+    }
+
+    if (!email) {
       next.email = "Please enter your email address.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+    } else if (
+      email.length > LIMITS.emailMax ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
       next.email = "Please enter a valid email address.";
     }
-    if (!form.message.trim() || form.message.trim().length < 10) {
-      next.message = "Please share a short note (at least 10 characters).";
+
+    if (subject.length > LIMITS.subjectMax) {
+      next.subject = `Subject must be ${LIMITS.subjectMax} characters or fewer.`;
     }
+
+    if (!message || message.length < LIMITS.messageMin) {
+      next.message = `Please share a short note (at least ${LIMITS.messageMin} characters).`;
+    } else if (message.length > LIMITS.messageMax) {
+      next.message = `Message must be ${LIMITS.messageMax} characters or fewer.`;
+    }
+
     return next;
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting) return;
+
+    // Honeypot check: silently ignore automated submissions without hitting Web3Forms
+    if (botcheck) {
+      return;
+    }
 
     const nextErrors = validate();
     if (Object.keys(nextErrors).length > 0) {
@@ -54,7 +104,9 @@ export function ContactForm() {
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
     if (!accessKey) {
       setSubmitError(
-        "Contact form is not configured right now. Please reach out directly via email."
+        process.env.NODE_ENV === "development"
+          ? "Missing NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY in .env.local. Add it and restart the Next.js dev server."
+          : "Contact form is not configured right now. Please reach out directly via email."
       );
       return;
     }
@@ -63,10 +115,10 @@ export function ContactForm() {
     setSubmitError(null);
     setIsSubmitting(true);
 
-    const trimmedName = form.name.trim();
-    const trimmedEmail = form.email.trim();
-    const trimmedSubject = form.subject.trim();
-    const trimmedMessage = form.message.trim();
+    const trimmedName = sanitizeSingleLine(form.name, LIMITS.nameMax);
+    const trimmedEmail = sanitizeSingleLine(form.email, LIMITS.emailMax);
+    const trimmedSubject = sanitizeSingleLine(form.subject, LIMITS.subjectMax);
+    const trimmedMessage = sanitizeMessage(form.message, LIMITS.messageMax);
 
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
@@ -86,16 +138,33 @@ export function ContactForm() {
         }),
       });
 
-      const data = (await response.json().catch(() => ({}))) as {
-        success?: boolean;
-        message?: string;
-      };
+      const rawText = await response.text().catch(() => "");
+      let data: { success?: boolean; message?: string } = {};
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText) as { success?: boolean; message?: string };
+        } catch {
+          data = {};
+        }
+      }
+
+      if (response.status === 429) {
+        setSubmitError(
+          process.env.NODE_ENV === "development" && data.message
+            ? `Web3Forms 429: ${data.message}`
+            : "You have reached the submission limit. Please wait before sending another message or email directly."
+        );
+        return;
+      }
 
       if (!response.ok || !data.success) {
-        setSubmitError(
-          data.message ||
-            "Unable to send your message right now. Please try again or email directly."
-        );
+        const devFallback =
+          process.env.NODE_ENV === "development"
+            ? `Web3Forms error (HTTP ${response.status})${
+                rawText ? `: ${rawText.slice(0, 180)}` : ""
+              }`
+            : "Unable to send your message right now. Please try again or email directly.";
+        setSubmitError(data.message || devFallback);
         return;
       }
 
@@ -174,6 +243,7 @@ export function ContactForm() {
             name="name"
             type="text"
             required
+            maxLength={LIMITS.nameMax}
             autoComplete="name"
             value={form.name}
             onChange={(e) => {
@@ -201,6 +271,7 @@ export function ContactForm() {
             name="email"
             type="email"
             required
+            maxLength={LIMITS.emailMax}
             autoComplete="email"
             value={form.email}
             onChange={(e) => {
@@ -228,14 +299,20 @@ export function ContactForm() {
           id="contact-subject"
           name="subject"
           type="text"
+          maxLength={LIMITS.subjectMax}
           value={form.subject}
           onChange={(e) => {
             setForm((prev) => ({ ...prev, subject: e.target.value }));
+            if (errors.subject)
+              setErrors((prev) => ({ ...prev, subject: undefined }));
             if (submitError) setSubmitError(null);
           }}
-          placeholder="Internship, collaboration, or just saying hi"
+          placeholder="Subject of the idea or opportunity..."
           className="w-full border-b border-rule-strong bg-transparent py-3 text-[15px] text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none transition-colors"
         />
+        {errors.subject ? (
+          <p className="mt-1.5 text-[12px] text-terracotta">{errors.subject}</p>
+        ) : null}
       </div>
 
       <div>
@@ -250,6 +327,8 @@ export function ContactForm() {
           name="message"
           rows={5}
           required
+          minLength={LIMITS.messageMin}
+          maxLength={LIMITS.messageMax}
           value={form.message}
           onChange={(e) => {
             setForm((prev) => ({ ...prev, message: e.target.value }));
@@ -257,7 +336,7 @@ export function ContactForm() {
               setErrors((prev) => ({ ...prev, message: undefined }));
             if (submitError) setSubmitError(null);
           }}
-          placeholder="Tell me a bit about what you're building or looking for..."
+          placeholder="Tell me a bit about what are you looking for..."
           className="w-full resize-none border-b border-rule-strong bg-transparent py-3 text-[15px] leading-[1.6] text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none transition-colors"
         />
         {errors.message ? (
@@ -289,10 +368,6 @@ export function ContactForm() {
             />
           )}
         </button>
-
-        <p className="text-[12px] text-ink-muted">
-          No trackers, no spam — direct response.
-        </p>
       </div>
     </form>
   );

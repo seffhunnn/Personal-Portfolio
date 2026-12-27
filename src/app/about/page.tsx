@@ -11,12 +11,12 @@ import { RevealBlock, SectionRule } from "@/components/motion/RevealBlock";
 import { SectionIndex } from "@/components/ui/EditorialMarks";
 import { TornPaperEdge } from "@/components/ui/TornPaperEdge";
 import { HomeGitHubActivity } from "@/components/sections/HomeGitHubActivity";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Background, education, technical skills, and creative engineering interests of Mohd Saif Ansari.",
-};
+export const metadata: Metadata = createPageMetadata(
+  "About",
+  "Background, education, technical skills, and creative engineering interests of Mohd Saif Ansari."
+);
 
 const ALL_TOOLBOX_ITEMS = aboutData.skillGroups.flatMap((group) => group.items);
 
@@ -103,70 +103,72 @@ export default function AboutPage() {
       {/* 01 — Story Section (Warm Cream) */}
       <section className="w-full bg-ivory pt-14 md:pt-20">
         <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12 pb-16 md:pb-20">
-          {/* Story Heading Row */}
-          <div className="mb-8 flex items-center gap-5">
-            <SectionIndex index="01" accent />
-            <HeadingReveal
-              text="Story"
-              className="font-display text-[clamp(2.1rem,3.2vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
-            />
-          </div>
-
-          {/* 3-Column Aligned Narrative Row */}
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 items-start">
-            {/* Lead Statement Column aligned directly beneath "Story" */}
-            <div className="lg:col-span-4">
-              <p className="text-[clamp(1.25rem,2.1vw,1.6rem)] font-medium leading-[1.45] tracking-[-0.02em] text-ink max-w-[24ch] lg:pl-[72px]">
-                Building real software, questioning edge cases through{" "}
-                <span className="text-coral">Software Testing</span>, and
-                contributing to{" "}
-                <span className="underline decoration-coral/60 decoration-[1.5px] underline-offset-4">
-                  Open Source
-                </span>{" "}
-                alongside other developers.
-              </p>
+          <div data-ssr-band="true">
+            {/* Story Heading Row */}
+            <div className="mb-8 flex items-center gap-5">
+              <SectionIndex index="01" accent />
+              <HeadingReveal
+                text="Story"
+                className="font-display text-[clamp(2.1rem,3.2vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
+              />
             </div>
 
-            {/* Right Narrative Columns aligned at the exact same baseline */}
-            <RevealBlock className="lg:col-span-8">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10">
-                <p className="text-[15.5px] leading-[1.72] text-ink-secondary">
-                  I am an undergrad in Computer Science, I have hands on experience in{" "}
-                  <strong className="font-semibold text-ink">
-                    Software Development
-                  </strong>
-                  , User Acceptance Testing, and Open Source programs. I worked as
-                  a{" "}
-                  <strong className="font-semibold text-ink">
-                    User Acceptance Tester
-                  </strong>{" "}
-                  at{" "}
-                  <strong className="font-semibold text-ink">
-                    Nothing Technology
-                  </strong>{" "}
-                  and also contributed in{" "}
-                  <strong className="font-semibold text-coral">
-                    GirlScript Summer of Code (GSSoC) 2026
-                  </strong>{" "}
-                  where I worked along with other developers on real projects.
-                </p>
-
-                <p className="text-[15.5px] leading-[1.72] text-ink-secondary">
-                  I am into software development,{" "}
-                  <strong className="font-semibold text-ink">
-                    machine learning
-                  </strong>
-                  , and{" "}
-                  <strong className="font-semibold text-coral">
-                    AI (LLMs)
-                  </strong>
-                  . I consider writing clean, efficient code and understanding
-                  what&apos;s happening behind the scenes. I empathise with
-                  users, contribute to open source, and look for better ways of
-                  finding solutions.
+            {/* 3-Column Aligned Narrative Row */}
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 items-start">
+              {/* Lead Statement Column aligned directly beneath "Story" */}
+              <div className="lg:col-span-4">
+                <p className="text-[clamp(1.25rem,2.1vw,1.6rem)] font-medium leading-[1.45] tracking-[-0.02em] text-ink max-w-[24ch] lg:pl-[72px]">
+                  Building real software, questioning edge cases through{" "}
+                  <span className="text-coral">Software Testing</span>, and
+                  contributing to{" "}
+                  <span className="underline decoration-coral/60 decoration-[1.5px] underline-offset-4">
+                    Open Source
+                  </span>{" "}
+                  alongside other developers.
                 </p>
               </div>
-            </RevealBlock>
+
+              {/* Right Narrative Columns aligned at the exact same baseline */}
+              <RevealBlock className="lg:col-span-8">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10">
+                  <p className="text-[15.5px] leading-[1.72] text-ink-secondary">
+                    I am an undergrad in Computer Science, I have hands on experience in{" "}
+                    <strong className="font-semibold text-ink">
+                      Software Development
+                    </strong>
+                    , User Acceptance Testing, and Open Source programs. I worked as
+                    a{" "}
+                    <strong className="font-semibold text-ink">
+                      User Acceptance Tester
+                    </strong>{" "}
+                    at{" "}
+                    <strong className="font-semibold text-ink">
+                      Nothing Technology
+                    </strong>{" "}
+                    and also contributed in{" "}
+                    <strong className="font-semibold text-coral">
+                      GirlScript Summer of Code (GSSoC) 2026
+                    </strong>{" "}
+                    where I worked along with other developers on real projects.
+                  </p>
+
+                  <p className="text-[15.5px] leading-[1.72] text-ink-secondary">
+                    I am into software development,{" "}
+                    <strong className="font-semibold text-ink">
+                      machine learning
+                    </strong>
+                    , and{" "}
+                    <strong className="font-semibold text-coral">
+                      AI (LLMs)
+                    </strong>
+                    . I consider writing clean, efficient code and understanding
+                    what&apos;s happening behind the scenes. I empathise with
+                    users, contribute to open source, and look for better ways of
+                    finding solutions.
+                  </p>
+                </div>
+              </RevealBlock>
+            </div>
           </div>
 
           {/* Framed Desk Setup Feature Image (full uncropped 4:3 frame) */}

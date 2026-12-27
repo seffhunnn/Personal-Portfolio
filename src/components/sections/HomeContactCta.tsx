@@ -1,11 +1,14 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { RevealBlock } from "@/components/motion/RevealBlock";
-import { GitHubIcon, LinkedInIcon, SectionIndex } from "@/components/ui/EditorialMarks";
+import {
+  DiscordIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  SectionIndex,
+} from "@/components/ui/EditorialMarks";
 
 export function HomeContactCta() {
   return (
@@ -78,6 +81,16 @@ export function HomeContactCta() {
                   className="transition-colors hover:text-terracotta"
                 >
                   <LinkedInIcon className="h-[16px] w-[16px]" />
+                </a>
+                <span aria-hidden="true" className="h-3.5 w-px bg-rule-strong" />
+                <a
+                  href={siteConfig.discord}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Discord"
+                  className="transition-colors hover:text-terracotta"
+                >
+                  <DiscordIcon className="h-[17px] w-[17px]" />
                 </a>
                 <span aria-hidden="true" className="h-3.5 w-px bg-rule-strong" />
                 <a

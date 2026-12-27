@@ -28,6 +28,10 @@ Desktop.ini
 $RECYCLE.BIN/
 *.pem
 
+# IDE & editor directories
+.vscode/
+.idea/
+
 # debug & logs
 npm-debug.log*
 yarn-debug.log*

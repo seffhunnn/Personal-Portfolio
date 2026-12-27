@@ -5,12 +5,12 @@ import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { ParagraphReveal } from "@/components/motion/ParagraphReveal";
 import { RevealBlock } from "@/components/motion/RevealBlock";
 import { TornPaperEdge } from "@/components/ui/TornPaperEdge";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Recognition",
-  description:
-    "Recognition, certifications, and learning milestones earned by Mohd Saif Ansari.",
-};
+export const metadata: Metadata = createPageMetadata(
+  "Recognition",
+  "Recognition, certifications, and learning milestones earned by Mohd Saif Ansari."
+);
 
 export default function CertificationsPage() {
   return (
@@ -52,7 +52,8 @@ export default function CertificationsPage() {
       <section className="w-full bg-ivory pt-10 pb-16 md:pt-14 md:pb-20">
         <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12">
           {/* Editorial List of Certificates */}
-          <RevealBlock staggerChildren className="divide-y divide-rule/75">
+          <div data-ssr-band="true">
+            <RevealBlock staggerChildren className="divide-y divide-rule/75">
             {certifications.map((cert, idx) => (
               <article
                 key={cert.id}
@@ -120,7 +121,8 @@ export default function CertificationsPage() {
                 </div>
               </article>
             ))}
-          </RevealBlock>
+            </RevealBlock>
+          </div>
         </div>
       </section>
     </div>

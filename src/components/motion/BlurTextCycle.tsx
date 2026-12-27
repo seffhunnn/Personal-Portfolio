@@ -21,7 +21,7 @@ export function BlurTextCycle({
 }: BlurTextCycleProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const wordRef = useRef<HTMLSpanElement>(null);
-  const hasMountedRef = useRef(false);
+  const hasCycledRef = useRef(false);
 
   useEffect(() => {
     const el = wordRef.current;
@@ -37,8 +37,7 @@ export function BlurTextCycle({
 
     let cancelled = false;
     let holdTimer: number | undefined;
-    const isInitial = !hasMountedRef.current;
-    hasMountedRef.current = true;
+    const isInitial = !hasCycledRef.current;
 
     const charStagger = Math.min(0.055, Math.max(0.028, 0.56 / chars.length));
 
@@ -54,24 +53,17 @@ export function BlurTextCycle({
             ease: "power2.in",
             onComplete: () => {
               if (cancelled) return;
+              hasCycledRef.current = true;
               setActiveIndex((prev) => (prev + 1) % phrases.length);
             },
           });
         }, holdSeconds * 1000);
       };
 
-      gsap.set(el, { y: 0, opacity: 1, filter: "blur(0px)" });
-
       if (isInitial) {
-        gsap.set(chars, {
-          y: 0,
-          x: 0,
-          scale: 1,
-          opacity: 1,
-          filter: "blur(0px)",
-        });
         scheduleExit();
       } else {
+        gsap.set(el, { y: 0, opacity: 1, filter: "blur(0px)" });
         gsap.fromTo(
           chars,
           {

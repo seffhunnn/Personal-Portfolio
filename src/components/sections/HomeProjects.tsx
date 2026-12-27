@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
@@ -24,12 +22,16 @@ export function HomeProjects() {
   return (
     <section
       data-section-index="02"
+      data-ssr-section="home-projects"
       className="relative w-full bg-ivory pt-10 md:pt-14 lg:pt-16"
     >
       <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12 pb-12 md:pb-16 lg:pb-20">
 
         {/* Section Header Row */}
-        <div className="mb-9 md:mb-10 flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
+        <div
+          data-ssr-header
+          className="mb-9 md:mb-10 flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between"
+        >
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 md:gap-x-10">
             <div className="flex items-center gap-5">
               <SectionIndex index="02" accent />

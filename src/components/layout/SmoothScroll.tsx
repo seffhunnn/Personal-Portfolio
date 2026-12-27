@@ -27,6 +27,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       return;
     }
 
+    let cancelled = false;
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -42,14 +43,20 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
 
     gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
-    // Refresh ScrollTrigger once webfonts finish loading for accurate positions
+    // Refresh ScrollTrigger once webfonts settle without blocking initial hydration
+    let fontRaf: number | undefined;
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => ScrollTrigger.refresh());
+      document.fonts.ready.then(() => {
+        if (cancelled) return;
+        fontRaf = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+      });
     }
 
     return () => {
+      cancelled = true;
+      if (fontRaf) window.cancelAnimationFrame(fontRaf);
       gsap.ticker.remove(raf);
       lenis.destroy();
       lenisRef.current = null;
@@ -65,8 +72,10 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     prevPathnameRef.current = pathname;
     isPopStateRef.current = false;
 
-    // Never override scroll position on initial page load/reload (even in Strict Mode) or browser back/forward
-    if (didChangeRoute && !isPopState && !window.location.hash) {
+    if (!didChangeRoute) return;
+
+    // Never override scroll position on initial page load/reload or browser back/forward
+    if (!isPopState && !window.location.hash) {
       if (lenisRef.current) {
         lenisRef.current.scrollTo(0, { immediate: true });
       } else {
@@ -74,11 +83,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       }
     }
 
-    const timer = window.setTimeout(() => {
+    const frame = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
-    }, 220);
+    });
 
-    return () => window.clearTimeout(timer);
+    return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
 
   return <>{children}</>;

@@ -3,12 +3,12 @@ import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { ParagraphReveal } from "@/components/motion/ParagraphReveal";
 import { ProjectsArchive } from "@/components/sections/ProjectsArchive";
 import { TornPaperEdge } from "@/components/ui/TornPaperEdge";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Selected Work",
-  description:
-    "Selected web applications, AI/ML experiments, and CLI tools engineered by Mohd Saif Ansari.",
-};
+export const metadata: Metadata = createPageMetadata(
+  "Selected Work",
+  "Selected web applications, AI/ML experiments, and CLI tools engineered by Mohd Saif Ansari."
+);
 
 export default function ProjectsPage() {
   return (

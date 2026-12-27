@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-
 export function SectionIndex({
   index,
   accent = false,
@@ -38,44 +34,7 @@ export function SectionIndex({
   );
 }
 
-/** Delicate hand-drawn terracotta loop accent over the hero brutalist photo */
-export function HeroInkLoop({ className = "" }: { className?: string }) {
-  const pathRef = useRef<SVGPathElement>(null);
-
-  useEffect(() => {
-    const path = pathRef.current;
-    if (!path) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const len = path.getTotalLength();
-    path.style.strokeDasharray = `${len}`;
-    path.style.strokeDashoffset = `${len}`;
-    const timer = window.setTimeout(() => {
-      path.style.transition = "stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1)";
-      path.style.strokeDashoffset = "0";
-    }, 520);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  return (
-    <svg
-      viewBox="0 0 220 74"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        ref={pathRef}
-        d="M6 68 C 28 38, 66 24, 92 31 C 108 35, 98 49, 86 43 C 73 37, 88 18, 126 19 C 165 20, 198 14, 214 6"
-        stroke="var(--stroke-loop)"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/** Delicate hand-drawn terracotta scribble beside the About mountain photo */
+/** Hand-drawn coral scribble beside the About setup photo */
 export function AboutScribble({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -91,79 +50,6 @@ export function AboutScribble({ className = "" }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </svg>
-  );
-}
-
-/** Subtle coloured editorial certification marks */
-export function CertBrandMark({
-  brand,
-  tone,
-}: {
-  brand: "azure" | "guvi" | "letsupgrade" | "course" | "achievement";
-  tone?: "sage" | "blue" | "terracotta";
-}) {
-  const colorClass =
-    tone === "sage"
-      ? "text-sage"
-      : tone === "blue"
-        ? "text-dusty-blue"
-        : tone === "terracotta"
-          ? "text-terracotta"
-          : "text-ink";
-
-  if (brand === "azure") {
-    return (
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="currentColor"
-        aria-hidden="true"
-        className={`${colorClass} shrink-0`}
-      >
-        <rect x="0.5" y="0.5" width="6.5" height="6.5" />
-        <rect x="9" y="0.5" width="6.5" height="6.5" />
-        <rect x="0.5" y="9" width="6.5" height="6.5" />
-        <rect x="9" y="9" width="6.5" height="6.5" />
-      </svg>
-    );
-  }
-
-  if (brand === "guvi") {
-    const bgClass =
-      tone === "sage"
-        ? "bg-sage text-ivory"
-        : tone === "blue"
-          ? "bg-dusty-blue text-ivory"
-          : tone === "terracotta"
-            ? "bg-terracotta text-ivory"
-            : "bg-ink text-ivory";
-    return (
-      <span
-        aria-hidden="true"
-        className={`inline-flex h-[18px] w-[18px] items-center justify-center rounded-full ${bgClass} text-[10px] font-bold leading-none shrink-0`}
-      >
-        I
-      </span>
-    );
-  }
-
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 18 18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={`${colorClass} shrink-0`}
-    >
-      <circle cx="9" cy="9" r="5.5" />
-      <path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4" />
     </svg>
   );
 }
@@ -190,6 +76,19 @@ export function LinkedInIcon({ className = "h-[16px] w-[16px]" }: { className?: 
       className={className}
     >
       <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+    </svg>
+  );
+}
+
+export function DiscordIcon({ className = "h-[16px] w-[16px]" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+    >
+      <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" />
     </svg>
   );
 }

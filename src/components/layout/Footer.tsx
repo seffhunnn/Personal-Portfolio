@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, ArrowUpRight } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/EditorialMarks";
+import { DiscordIcon, GitHubIcon, LinkedInIcon } from "@/components/ui/EditorialMarks";
 import { siteConfig } from "@/data/site";
 
 export function Footer() {
@@ -74,6 +74,16 @@ export function Footer() {
                 className="transition-colors duration-300 hover:text-coral"
               >
                 <LinkedInIcon className="h-[15px] w-[15px]" />
+              </a>
+              <span aria-hidden="true" className="h-3 w-px bg-rule-strong/70" />
+              <a
+                href={siteConfig.discord}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Discord"
+                className="transition-colors duration-300 hover:text-coral"
+              >
+                <DiscordIcon className="h-[15px] w-[15px]" />
               </a>
               <span aria-hidden="true" className="h-3 w-px bg-rule-strong/70" />
               <a

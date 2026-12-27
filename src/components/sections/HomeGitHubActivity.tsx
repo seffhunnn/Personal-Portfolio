@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { useIsomorphicLayoutEffect } from "@/lib/gsap";
 import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { RevealBlock, SectionRule } from "@/components/motion/RevealBlock";
 import { SectionIndex } from "@/components/ui/EditorialMarks";
@@ -82,20 +83,27 @@ function DailyActivityChart({ days }: { days: ContributionDay[] }) {
     };
   }, [days, innerW, innerH]);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const path = pathRef.current;
     if (!path || typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const len = path.getTotalLength();
+    path.style.transition = "none";
     path.style.strokeDasharray = `${len}`;
     path.style.strokeDashoffset = `${len}`;
+    let innerFrame: number | undefined;
     const frame = window.requestAnimationFrame(() => {
-      path.style.transition =
-        "stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1)";
-      path.style.strokeDashoffset = "0";
+      innerFrame = window.requestAnimationFrame(() => {
+        path.style.transition =
+          "stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1)";
+        path.style.strokeDashoffset = "0";
+      });
     });
-    return () => window.cancelAnimationFrame(frame);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      if (innerFrame) window.cancelAnimationFrame(innerFrame);
+    };
   }, [linePath]);
 
   const activePoint = hovered !== null ? points[hovered] : null;

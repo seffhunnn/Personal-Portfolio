@@ -2,16 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import { experiences } from "@/data/experience";
-import { EDITORIAL_EASE, getGsap, prefersReducedMotion } from "@/lib/gsap";
+import {
+  EDITORIAL_EASE,
+  getGsap,
+  isClientNavigated,
+  prefersReducedMotion,
+  shouldSkipInitialScrollSetup,
+  useIsomorphicLayoutEffect,
+} from "@/lib/gsap";
 
 export function ExperienceTimelineFull() {
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-
+  const setupTimeline = (el: HTMLElement) => {
     const { gsap } = getGsap();
+
     const ctx = gsap.context(() => {
       const progressLine = el.querySelector<HTMLElement>("[data-full-progress]");
       if (progressLine) {
@@ -34,6 +39,8 @@ export function ExperienceTimelineFull() {
 
       const entries = el.querySelectorAll<HTMLElement>("[data-exp-entry]");
       entries.forEach((entry) => {
+        if (shouldSkipInitialScrollSetup(entry)) return;
+
         const dot = entry.querySelector<HTMLElement>("[data-exp-dot]");
         const content = entry.querySelector<HTMLElement>("[data-exp-body]");
 
@@ -47,7 +54,7 @@ export function ExperienceTimelineFull() {
               ease: EDITORIAL_EASE,
               scrollTrigger: {
                 trigger: entry,
-                start: "top 85%",
+                start: "top 95%",
                 once: true,
               },
             }
@@ -66,7 +73,7 @@ export function ExperienceTimelineFull() {
               clearProps: "transform",
               scrollTrigger: {
                 trigger: entry,
-                start: "top 85%",
+                start: "top 95%",
                 once: true,
               },
             }
@@ -76,6 +83,22 @@ export function ExperienceTimelineFull() {
     }, el);
 
     return () => ctx.revert();
+  };
+
+  useIsomorphicLayoutEffect(() => {
+    if (!isClientNavigated()) return;
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+
+    return setupTimeline(el);
+  }, []);
+
+  useEffect(() => {
+    if (isClientNavigated()) return;
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+
+    return setupTimeline(el);
   }, []);
 
   return (
@@ -98,6 +121,7 @@ export function ExperienceTimelineFull() {
             key={item.id}
             id={item.id}
             data-exp-entry
+            data-ssr-band={idx === 0 ? "true" : undefined}
             className={`relative scroll-mt-24 ${
               idx < experiences.length - 1 ? "border-b border-rule/70 pb-8 mb-8" : ""
             }`}

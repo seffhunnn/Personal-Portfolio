@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import {
+  getGsap,
+  markClientNavigated,
+  prefersReducedMotion,
+} from "@/lib/gsap";
 
 const ROUTE_LABELS: Record<string, string> = {
   "/": "Home",
@@ -312,6 +316,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       }
 
       phaseRef.current = "covering";
+      markClientNavigated();
       pendingHashRef.current = url.hash;
       label.textContent = getRouteLabel(url.pathname);
 
@@ -336,14 +341,21 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       const coverTl = gsap.timeline({
         onComplete: () => {
           phaseRef.current = "waiting";
+
+          // Reset scroll strictly while opaque curtain covers the viewport so incoming
+          // ScrollTrigger layouts measure from scrollY = 0 on first mount.
+          if (!pendingHashRef.current) {
+            window.scrollTo({ top: 0, behavior: "auto" });
+          }
+
           router.push(nextHref, { scroll: false });
 
-          // Safety net: retract smoothly if route load stalls or fails
+          // Safety net: retract smoothly if route load stalls or fails (allow cold first-visit compile/load)
           safetyTimerRef.current = window.setTimeout(() => {
             if (phaseRef.current === "waiting") {
               startReveal();
             }
-          }, 1400);
+          }, 5000);
         },
       });
       activeTlRef.current = coverTl;

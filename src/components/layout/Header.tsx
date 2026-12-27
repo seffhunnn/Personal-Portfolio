@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const PRIMARY_LINKS = siteConfig.nav.filter((item) => item.href !== "/contact");
 
@@ -31,7 +30,10 @@ export function Header() {
           scrolled ? "site-header-scrolled" : "site-header"
         }`}
       >
-        <div className="mx-auto flex h-[68px] md:h-[72px] max-w-[1280px] items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] px-6 sm:px-10 lg:px-12">
+        <div
+          data-ssr-nav
+          className="mx-auto flex h-[68px] md:h-[72px] max-w-[1280px] items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] px-6 sm:px-10 lg:px-12"
+        >
           {/* Left: Logo */}
           <div className="flex items-center justify-start">
             <Link
@@ -71,7 +73,7 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right: Cream Rounded CTA + Theme Toggle */}
+          {/* Right: Cream Rounded CTA */}
           <div className="hidden md:flex items-center justify-end gap-3.5">
             <Link
               href="/contact"
@@ -82,14 +84,12 @@ export function Header() {
                   : "bg-warm-white text-navy hover:bg-coral hover:text-pure-white"
               }`}
             >
-              Get in touch
+              Get in Touch
             </Link>
-            <ThemeToggle />
           </div>
 
           {/* Mobile Controls */}
           <div className="flex md:hidden items-center gap-2.5">
-            <ThemeToggle />
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
@@ -147,7 +147,7 @@ export function Header() {
                 : "bg-warm-white text-navy hover:bg-coral hover:text-pure-white"
             }`}
           >
-            Get in touch
+            Connect
           </Link>
         </div>
       ) : null}

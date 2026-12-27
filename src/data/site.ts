@@ -62,7 +62,7 @@ export const siteConfig = {
     ],
   },
   homeAbout: {
-    text: "I am an undergrad in Computer Science with hands on experience in Software Development, User Acceptance Testing and Open Source Programs",
+    text: "I am an undergrad in Computer Science with hands on experience in Software Development, User Acceptance Testing and Open Source Programs.",
     ctaLabel: "Read More",
     image: "/images/IMG_20260516_012641647.jpg",
     imageAlt: "Mohd Saif Ansari coding desk setup with dual displays and posters",
