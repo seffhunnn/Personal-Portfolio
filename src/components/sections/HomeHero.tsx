@@ -27,7 +27,7 @@ const CARD_LAYOUT = [
     rotation: "-2.5deg",
     zClass: "z-10",
     sizeClass: "w-[116px] sm:w-[160px] md:w-[182px] lg:w-[176px] xl:w-[200px]",
-    from: { x: 150, y: -10, rotation: 5, scale: 0.84, opacity: 0 },
+    from: { x: 220, y: -8, rotation: 4.5, scale: 0.86, opacity: 0 },
   },
   {
     // Inner Left
@@ -36,16 +36,16 @@ const CARD_LAYOUT = [
     rotation: "-3.5deg",
     zClass: "z-20",
     sizeClass: "w-[123px] sm:w-[168px] md:w-[192px] lg:w-[185px] xl:w-[210px]",
-    from: { x: 82, y: -14, rotation: 3.5, scale: 0.9, opacity: 0 },
+    from: { x: 125, y: -8, rotation: 3.5, scale: 0.92, opacity: 0 },
   },
   {
-    // Center Hero (lands first!)
+    // Center Hero (always opaque, settles first!)
     left: "50%",
     top: "44%",
     rotation: "2.5deg",
     zClass: "z-30",
     sizeClass: "w-[138px] sm:w-[190px] md:w-[216px] lg:w-[208px] xl:w-[236px]",
-    from: { x: 0, y: -56, rotation: -4, scale: 1.12, opacity: 0 },
+    from: { x: 0, y: -12, rotation: -1.5, scale: 1.03, opacity: 1 },
   },
   {
     // Inner Right
@@ -54,7 +54,7 @@ const CARD_LAYOUT = [
     rotation: "2deg",
     zClass: "z-20",
     sizeClass: "w-[123px] sm:w-[168px] md:w-[192px] lg:w-[185px] xl:w-[210px]",
-    from: { x: -82, y: -14, rotation: -3.5, scale: 0.9, opacity: 0 },
+    from: { x: -125, y: -8, rotation: -3.5, scale: 0.92, opacity: 0 },
   },
   {
     // Outer Right
@@ -63,7 +63,7 @@ const CARD_LAYOUT = [
     rotation: "-1.5deg",
     zClass: "z-10",
     sizeClass: "w-[116px] sm:w-[160px] md:w-[182px] lg:w-[176px] xl:w-[200px]",
-    from: { x: -150, y: -10, rotation: -5, scale: 0.84, opacity: 0 },
+    from: { x: -220, y: -8, rotation: -4.5, scale: 0.86, opacity: 0 },
   },
 ] as const;
 
@@ -93,14 +93,14 @@ export function HomeHero() {
       );
 
       // Fanned photo stack sequence:
-      // 1) Center card lands first
-      // 2) Inner pair slides left & right
+      // 1) Center card is immediately solid & visible first
+      // 2) After a brief beat, inner pair slides out left & right
       // 3) Outer pair fans out further left & right
       const cards = el.querySelectorAll<HTMLElement>("[data-fan-inner]");
       if (cards.length === 5) {
-        const tl = gsap.timeline({ delay: 0.18 });
+        const tl = gsap.timeline();
 
-        // Center card drops and lands with a crisp tactile pop
+        // Center card stays 100% opaque (never transparent) and settles gently
         tl.fromTo(
           cards[2],
           CARD_LAYOUT[2].from,
@@ -110,23 +110,23 @@ export function HomeHero() {
             rotation: 0,
             scale: 1,
             opacity: 1,
-            duration: 0.62,
-            ease: "back.out(1.3)",
+            duration: 0.48,
+            ease: "power3.out",
             clearProps: "transform",
           }
         );
 
-        // Inner left & right slide out simultaneously from behind the center card
+        // Inner left & right slide out smoothly from behind the solid center card
         tl.fromTo(
           [cards[1], cards[3]],
           {
             x: (i) => (i === 0 ? CARD_LAYOUT[1].from.x : CARD_LAYOUT[3].from.x),
-            y: -14,
+            y: -8,
             rotation: (i) =>
               i === 0
                 ? CARD_LAYOUT[1].from.rotation
                 : CARD_LAYOUT[3].from.rotation,
-            scale: 0.9,
+            scale: 0.92,
             opacity: 0,
           },
           {
@@ -135,11 +135,11 @@ export function HomeHero() {
             rotation: 0,
             scale: 1,
             opacity: 1,
-            duration: 0.72,
+            duration: 0.95,
             ease: "power3.out",
             clearProps: "transform",
           },
-          "-=0.14"
+          "-=0.1"
         );
 
         // Outer left & right fan out further left & right
@@ -147,12 +147,12 @@ export function HomeHero() {
           [cards[0], cards[4]],
           {
             x: (i) => (i === 0 ? CARD_LAYOUT[0].from.x : CARD_LAYOUT[4].from.x),
-            y: -10,
+            y: -8,
             rotation: (i) =>
               i === 0
                 ? CARD_LAYOUT[0].from.rotation
                 : CARD_LAYOUT[4].from.rotation,
-            scale: 0.84,
+            scale: 0.86,
             opacity: 0,
           },
           {
@@ -161,11 +161,11 @@ export function HomeHero() {
             rotation: 0,
             scale: 1,
             opacity: 1,
-            duration: 0.78,
+            duration: 1.05,
             ease: "power3.out",
             clearProps: "transform",
           },
-          "-=0.56"
+          "-=0.74"
         );
       }
     }, el);

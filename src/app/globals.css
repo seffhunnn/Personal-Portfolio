@@ -662,8 +662,8 @@ body::before {
 
 @keyframes portfolio-fan-center {
   from {
-    opacity: 0;
-    transform: translate3d(0, -44px, 0) rotate(-4deg) scale(1.1);
+    opacity: 1;
+    transform: translate3d(0, -12px, 0) rotate(-1.5deg) scale(1.03);
   }
   to {
     opacity: 1;
@@ -674,7 +674,7 @@ body::before {
 @keyframes portfolio-fan-inner-left {
   from {
     opacity: 0;
-    transform: translate3d(72px, -12px, 0) rotate(3.5deg) scale(0.9);
+    transform: translate3d(125px, -8px, 0) rotate(3.5deg) scale(0.92);
   }
   to {
     opacity: 1;
@@ -685,7 +685,7 @@ body::before {
 @keyframes portfolio-fan-inner-right {
   from {
     opacity: 0;
-    transform: translate3d(-72px, -12px, 0) rotate(-3.5deg) scale(0.9);
+    transform: translate3d(-125px, -8px, 0) rotate(-3.5deg) scale(0.92);
   }
   to {
     opacity: 1;
@@ -696,7 +696,7 @@ body::before {
 @keyframes portfolio-fan-outer-left {
   from {
     opacity: 0;
-    transform: translate3d(130px, -10px, 0) rotate(5deg) scale(0.84);
+    transform: translate3d(220px, -8px, 0) rotate(4.5deg) scale(0.86);
   }
   to {
     opacity: 1;
@@ -707,7 +707,7 @@ body::before {
 @keyframes portfolio-fan-outer-right {
   from {
     opacity: 0;
-    transform: translate3d(-130px, -10px, 0) rotate(-5deg) scale(0.84);
+    transform: translate3d(-220px, -8px, 0) rotate(-4.5deg) scale(0.86);
   }
   to {
     opacity: 1;
@@ -725,23 +725,23 @@ body::before {
   }
 
   html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="2"] {
-    animation: portfolio-fan-center 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+    animation: portfolio-fan-center 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
   }
 
   html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="1"] {
-    animation: portfolio-fan-inner-left 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+    animation: portfolio-fan-inner-left 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
   }
 
   html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="3"] {
-    animation: portfolio-fan-inner-right 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+    animation: portfolio-fan-inner-right 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
   }
 
   html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="0"] {
-    animation: portfolio-fan-outer-left 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    animation: portfolio-fan-outer-left 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
   }
 
   html:not([data-navigated="true"]) [data-fan-inner][data-fan-slot="4"] {
-    animation: portfolio-fan-outer-right 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    animation: portfolio-fan-outer-right 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
   }
 
   html:not([data-navigated="true"]) [data-immediate-heading="true"] [data-word-mask] {
