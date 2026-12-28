@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "Integrated CNN model into a Streamlit web interface",
     ],
     githubUrl:
-      "https://github.com/Springboard-Internship-2025/AI-Driven-Web-Application-for-Automated-Disease-Detection-in-Rice-and-Pulse-Crops_Nov_Batch-6_2025/tree/Mohd-Saif-Ansari",
+      "https://github.com/seffhunnn/AI-Plant-Disease-Detection-Platform",
   },
   {
     slug: "adaptive-multimodal-scam-detection",
