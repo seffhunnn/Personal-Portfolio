@@ -37,7 +37,7 @@ export default function CertificationsPage() {
             />
 
             <ParagraphReveal
-              text="Structured coursework, certifications, and milestones that shaped my fundamentals across cloud data engineering, Python, and software development."
+              text="A collection of learning experiences, certifications, and milestones that have shaped my knowledge, strengthened my skills, and contributed to my growth over time."
               immediate
               delay={0.2}
               className="mt-6 max-w-[50ch] text-[18px] sm:text-[19.5px] leading-[1.56] text-ink-secondary"
