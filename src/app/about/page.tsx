@@ -207,8 +207,8 @@ export default function AboutPage() {
       {/* 02 — Education Band (Deep Navy) */}
       <section data-surface="navy" className="w-full bg-navy-alt pt-14 md:pt-20">
         <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12 pb-16 md:pb-20">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
-            <div className="lg:col-span-4 flex items-center gap-5 self-start">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
+            <div className="lg:col-span-4 flex items-center gap-5">
               <SectionIndex index="02" accent />
               <HeadingReveal
                 text="Education"
@@ -253,8 +253,8 @@ export default function AboutPage() {
       <section className="w-full bg-ivory pt-14 pb-20 md:pt-20 md:pb-24">
         <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12">
           {/* Toolbox */}
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 pb-16">
-            <div className="lg:col-span-4 flex items-center gap-5 self-start">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center pb-16">
+            <div className="lg:col-span-4 flex items-center gap-5">
               <SectionIndex index="03" accent />
               <HeadingReveal
                 text="Toolbox"
